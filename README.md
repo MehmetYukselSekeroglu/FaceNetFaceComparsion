@@ -1,126 +1,152 @@
-# Yüz Karşılaştırma Uygulamaları
+# FaceNet Yüz Karşılaştırma Uygulaması
 
-Bu proje, iki farklı teknoloji kullanarak yüz karşılaştırma yapan iki ayrı GUI uygulaması içerir:
+**Geliştirici: Tengri Guard A.Ş.**
 
-1. **FaceNet Uygulaması**: Google FaceNet teknolojisini kullanarak yüz karşılaştırması yapan uygulama
-2. **DeepStream Uygulaması**: NVIDIA DeepStream teknolojisini kullanarak yüz karşılaştırması yapan uygulama
+## Proje Açıklaması
 
-Her iki uygulama da yüz tanıma ve karşılaştırma algoritmalarının doğruluğunu test etmek için geliştirilmiştir.
+FaceNet Yüz Karşılaştırma Uygulaması, Google'ın geliştirdiği FaceNet teknolojisini kullanarak insan yüzleri arasındaki benzerliği ölçen ve karşılaştıran bir görsel uygulamadır. Bu uygulama, yüz tanıma ve doğrulama işlemleri için modern derin öğrenme teknolojilerini kullanarak yüksek doğrulukta sonuçlar üretmektedir.
 
-## FaceNet Uygulaması
+## Özellikler
 
-FaceNet uygulaması, Google'ın geliştirdiği FaceNet modelini kullanarak yüz karşılaştırması yapar. FaceNet, yüzleri 128 boyutlu bir vektör uzayına dönüştürerek yüz tanıma işlemini gerçekleştirir.
+- **İki resim arasında yüz karşılaştırma:** Farklı resimlerden iki yüzü karşılaştırarak benzerlik oranını hesaplar
+- **Kamera ile gerçek zamanlı yüz karşılaştırma:** Referans bir yüz resmi ile kamera görüntüsündeki yüzleri gerçek zamanlı olarak karşılaştırır
+- **MTCNN ile yüz tespiti:** Multi-task Cascaded Convolutional Networks algoritması ile hassas ve hızlı yüz tespiti
+- **FaceNet ile yüz tanıma:** Google'ın FaceNet modeli kullanılarak yüzler 128 boyutlu vektörlere dönüştürülür
+- **Ayarlanabilir benzerlik eşiği:** Uygulama arayüzünden benzerlik eşiği ayarlanabilir
+- **Kullanıcı dostu arayüz:** PyQt5 ile geliştirilmiş, sezgisel kullanıma sahip modern arayüz
 
-### Özellikler:
+## Çalışma Prensibi
 
-- İki resim arasında yüz karşılaştırma
-- Kamera ile gerçek zamanlı yüz karşılaştırma
-- MTCNN yüz tespiti
-- Benzerlik eşiği ayarı
-- Eşleşme sonuçlarının görselleştirilmesi
+Uygulama temel olarak aşağıdaki adımları izler:
 
-## DeepStream Uygulaması
-
-DeepStream uygulaması, NVIDIA'nın geliştirdiği DeepStream SDK'yı kullanarak yüz tespiti ve karşılaştırması yapar. DeepStream, yüksek performanslı video analizi için optimize edilmiş bir framework'tür.
-
-### Özellikler:
-
-- Kamera veya video dosyası üzerinde yüz tespiti
-- Referans yüz ile gerçek zamanlı karşılaştırma
-- DeepStream pipeline entegrasyonu
-- Benzerlik eşiği ayarı
-- Eşleşme sonuçlarının görselleştirilmesi
-
-## Kurulum
-
-### Önkoşullar
-
-Her iki uygulama için farklı bağımlılıklar gereklidir:
-
-#### FaceNet Uygulaması için:
-
-- Python 3.7+
-- PyQt5
-- OpenCV
-- TensorFlow
-- FaceNet-PyTorch
-- MTCNN
-
-#### DeepStream Uygulaması için:
-
-- Python 3.7+
-- PyQt5
-- OpenCV
-- NVIDIA GPU (CUDA destekli)
-- NVIDIA DeepStream SDK
-- GStreamer
-
-### Paketlerin Kurulumu
-
-Her uygulama için gerekli paketleri kurmak için:
-
-```bash
-# FaceNet uygulaması için
-cd face_comparison/facenet_app
-pip install -r requirements.txt
-
-# DeepStream uygulaması için
-cd face_comparison/deepstream_app
-pip install -r requirements.txt
-```
-
-### NVIDIA DeepStream SDK Kurulumu
-
-DeepStream uygulamasını çalıştırmak için NVIDIA DeepStream SDK'nın kurulu olması gerekir. Kurulum için NVIDIA'nın resmi talimatlarını izleyin:
-
-[DeepStream SDK Kurulum Kılavuzu](https://docs.nvidia.com/metropolis/deepstream/dev-guide/index.html)
-
-## Kullanım
-
-### FaceNet Uygulaması
-
-```bash
-cd face_comparison/facenet_app
-python facenet_gui.py
-```
-
-FaceNet uygulaması iki sekme içerir:
-1. **Resim Karşılaştırma**: İki resim arasında yüz karşılaştırması yapar
-2. **Kamera Karşılaştırma**: Kamera görüntüsündeki yüzleri referans yüz ile karşılaştırır
-
-### DeepStream Uygulaması
-
-```bash
-cd face_comparison/deepstream_app
-python deepstream_gui.py
-```
-
-DeepStream uygulaması şu özelliklere sahiptir:
-- Kamera veya video dosyası seçebilme
-- Referans yüz yükleme
-- Benzerlik eşiği ayarlama
-- DeepStream görüntü işleme çıktısını gerçek zamanlı görüntüleme
+1. **Yüz Tespiti:** MTCNN algoritması ile resimlerden yüzler tespit edilir
+2. **Yüz Ön İşleme:** Tespit edilen yüzler, FaceNet modeline uygun şekilde ön işleme tabi tutulur
+3. **Yüz Vektör Çıkarımı:** FaceNet modeli, her yüz için benzersiz bir 128 boyutlu vektör (embedding) oluşturur
+4. **Benzerlik Hesaplama:** İki yüz vektörü arasındaki kosinüs benzerliği hesaplanır
+5. **Karar Verme:** Hesaplanan benzerlik, kullanıcı tarafından belirlenen eşik değeri ile karşılaştırılarak yüzlerin aynı kişiye ait olup olmadığı tespit edilir
 
 ## Teknik Detaylar
 
-### FaceNet Uygulaması
+### Kullanılan Kütüphaneler ve Teknolojiler
 
-FaceNet, yüzleri 128 boyutlu bir vektör uzayına dönüştüren derin öğrenme tabanlı bir modeldir. İki yüz arasındaki benzerlik, bu vektörler arasındaki kosinüs benzerliği hesaplanarak bulunur.
+- **PyQt5:** Grafiksel kullanıcı arayüzü
+- **OpenCV:** Görüntü işleme işlemleri
+- **TensorFlow:** Derin öğrenme modelleri için altyapı
+- **FaceNet-PyTorch:** Yüz tanıma modeli
+- **MTCNN:** Yüz tespiti için çoklu görev kaskad CNN modeli
+- **NumPy:** Matematiksel işlemler ve vektör işlemleri
+- **Pillow:** Görüntü işleme desteği
 
-Uygulama, yüz tespiti için MTCNN (Multi-task Cascaded Convolutional Networks) kullanır ve tespit edilen yüzleri FaceNet modeliyle işleyerek yüz tanıma işlemini gerçekleştirir.
+### Mimari
 
-### DeepStream Uygulaması
+Uygulama üç ana modülden oluşmaktadır:
 
-DeepStream, yüksek performanslı video analizi için NVIDIA tarafından geliştirilmiş bir SDK'dır. GStreamer pipeline'ları kullanarak, GPU hızlandırmalı video işleme sağlar.
+1. **face_utils.py:** Yüz tespit etme, yüz çıkarma ve yüz karşılaştırma işlevlerini içerir
+2. **facenet_gui.py:** Kullanıcı arayüzü ve uygulama mantığını içerir
+3. **requirements.txt:** Gerekli bağımlılıkları listeler
 
-Uygulama, yüz tespiti için DeepStream'in sunduğu özelleştirilebilir pipeline'ları kullanır. Tespit edilen yüzler, daha sonra basit bir MSE (Mean Squared Error) yöntemiyle karşılaştırılır.
+#### Arayüz Bileşenleri
 
-## Notlar
+- **Resim Karşılaştırma Sekmesi:** İki farklı resim arasında yüz karşılaştırma
+- **Kamera Karşılaştırma Sekmesi:** Referans resim ile kamera görüntüsündeki yüzleri gerçek zamanlı karşılaştırma
+- **Benzerlik Eşiği Sürgüsü:** Yüz eşleşme hassasiyetini ayarlama
+- **Sonuç Göstergesi:** Benzerlik oranı ve eşleşme durumunu görsel olarak gösterir
 
-- DeepStream uygulaması, NVIDIA GPU gerektirirken, FaceNet uygulaması CPU üzerinde de çalışabilir (ancak GPU performansı daha iyidir).
-- Gerçek projelerde, DeepStream uygulamasındaki yüz karşılaştırma işlemi daha gelişmiş bir model kullanılarak iyileştirilebilir.
-- Her iki uygulama da, farklı yüz tanıma teknolojilerinin performansını ve doğruluğunu karşılaştırmak amacıyla geliştirilmiştir.
+## Kurulum
+
+### Gereksinimler
+
+- Python 3.7 veya üstü
+- NVIDIA GPU (isteğe bağlı, GPU varsa daha hızlı çalışır)
+
+### Kurulum Adımları
+
+1. Projeyi indirin veya klonlayın:
+```bash
+git clone [repo_url]
+cd FaceNetFaceComparsion
+```
+
+2. Gerekli paketleri yükleyin:
+```bash
+pip install -r requirements.txt
+```
+
+3. Uygulamayı başlatın:
+```bash
+python facenet_gui.py
+```
+
+## Kullanım Kılavuzu
+
+### Resim Karşılaştırma
+
+1. "Referans Resim Yükle" butonuna tıklayarak bir referans resim seçin
+2. "Karşılaştırma Resmi Yükle" butonuna tıklayarak ikinci resmi seçin
+3. Benzerlik eşiğini sürgü ile ayarlayın (varsayılan: 0.7)
+4. "Karşılaştır" butonuna tıklayarak analizi başlatın
+5. Sonuç ekranda gösterilecektir:
+   - Benzerlik oranı (0-1 arası)
+   - Eşleşme durumu (Aynı Kişi / Farklı Kişi)
+
+### Kamera Karşılaştırma
+
+1. "Referans Resim Yükle" butonuna tıklayarak bir referans resim seçin
+2. "Kamera Başlat" butonuna tıklayarak kamera görüntüsünü açın
+3. Benzerlik eşiğini sürgü ile ayarlayın
+4. Kamera görüntüsündeki yüzler otomatik olarak referans yüz ile karşılaştırılacaktır
+5. Eşleşen yüzler yeşil, eşleşmeyen yüzler kırmızı çerçeve ile gösterilecektir
+
+## Performans ve Optimizasyon
+
+- Uygulama, GPU varsa otomatik olarak kullanacak şekilde tasarlanmıştır (CUDA desteği)
+- Gerçek zamanlı işlemler için çoklu iş parçacığı (multi-threading) kullanılmıştır
+- Yüz tespiti ve karşılaştırma işlemleri ayrı thread'lerde çalışarak arayüzün donmasını engeller
+
+## Kullanım Senaryoları
+
+- **Güvenlik Sistemleri:** Yetkili kişilerin yüz doğrulaması
+- **Personel Takibi:** Şirket çalışanlarının tanınması
+- **Fotoğraf Organizasyonu:** Fotoğraf koleksiyonlarında kişileri tespit etme
+- **Test ve Araştırma:** Yüz tanıma algoritmalarının doğruluğunu test etme
+
+## Sınırlamalar
+
+- Yüz karşılaştırma başarısı, resim kalitesi, açılar ve aydınlatma koşullarından etkilenebilir
+- En iyi sonuçlar için, yüzün doğrudan kameraya baktığı, iyi aydınlatılmış görüntüler kullanın
+- Sistem %100 doğruluk garantisi vermemektedir, belirli bir hata payı her zaman mevcuttur
+
+## İletişim ve Destek
+
+Bu proje Tengri Guard A.Ş. tarafından geliştirilmiştir. Sorularınız veya destek talepleriniz için:
+
+- E-posta: info@tengriguard.com
+- Web sitesi: www.tengriguard.com
 
 ## Lisans
 
-Bu proje açık kaynak olarak MIT lisansı altında dağıtılmaktadır. 
+Bu proje MIT lisansı altında açık kaynak olarak dağıtılmaktadır.
+
+```
+MIT Lisansı
+
+Telif Hakkı (c) 2023 Tengri Guard A.Ş.
+
+Bu yazılım ve ilişkili belgelendirme dosyaları ("Yazılım"), aşağıdaki koşullara tabi olarak 
+kullanım, kopyalama, değiştirme, birleştirme, yayımlama, dağıtma, alt lisanslama ve/veya 
+satma dahil ancak bunlarla sınırlı olmamak üzere, Yazılım'ın kopyalarını elinde 
+bulunduran herhangi bir kişiye, herhangi bir kısıtlama olmaksızın erişim izni verilir:
+
+Yukarıdaki telif hakkı bildirimi ve bu izin bildirimi, Yazılım'ın tüm kopyalarına 
+veya önemli parçalarına eklenmelidir.
+
+YAZILIM "OLDUĞU GİBİ" SAĞLANIR, HİÇBİR TÜRDE AÇIK VEYA ZIMNİ GARANTİ OLMAKSIZIN, 
+TİCARİ ELVERİŞLİLİK, BELİRLİ BİR AMACA UYGUNLUK VE İHLAL DURUMU DAHİL ANCAK 
+BUNLARLA SINIRLI OLMAMAK ÜZERE. YAZARLAR VEYA TELİF HAKKI SAHİPLERİ HİÇBİR DURUMDA, 
+YAZILIMIN KULLANIMI VEYA DİĞER İŞLEMLERDEN KAYNAKLANAN VEYA BUNLARLA BAĞLANTILI 
+OLARAK, HERHANGİ BİR TALEP, ZARAR VEYA DİĞER YÜKÜMLÜLÜKLERDEN SORUMLU DEĞİLDİR.
+```
+
+---
+
+© 2023 Tengri Guard A.Ş. Proje MIT lisansı altında kullanıma sunulmuştur. 
